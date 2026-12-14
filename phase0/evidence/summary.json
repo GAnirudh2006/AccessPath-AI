@@ -1,0 +1,93 @@
+{
+  "seed": 1729,
+  "archive_bytes": 7972407510,
+  "md5": "d96051ca1339d1c1afa9ac736eabd058",
+  "images": 5538,
+  "boxes": 6121,
+  "class_counts": {
+    "step": 3564,
+    "stair": 1492,
+    "ramp": 143,
+    "grab_bar": 922
+  },
+  "empty_images": 2171,
+  "invalid_area": 0,
+  "outside_or_invalid": 0,
+  "gps_images": 0,
+  "width_percentiles": {
+    "0": 144.0,
+    "5": 720.0,
+    "25": 1350.0,
+    "50": 1350.0,
+    "75": 1800.0,
+    "95": 1800.0,
+    "100": 1800.0
+  },
+  "height_percentiles": {
+    "0": 138.0,
+    "5": 890.85,
+    "25": 1350.0,
+    "50": 1350.0,
+    "75": 1800.0,
+    "95": 1800.0,
+    "100": 1800.0
+  },
+  "portrait": 2989,
+  "landscape": 2540,
+  "square": 9,
+  "initial_blocks": 1607,
+  "merged_groups": 1606,
+  "max_group": 15,
+  "near_duplicate_pairs": 4,
+  "hamming_threshold": 8,
+  "cross_split_near_duplicate_pairs": 0,
+  "test_train_threshold_violations": 0,
+  "nearest_similarity_percentiles": {
+    "0": 0.6875,
+    "5": 0.71875,
+    "25": 0.71875,
+    "50": 0.75,
+    "75": 0.75,
+    "95": 0.78125,
+    "100": 0.84375
+  },
+  "split_counts": {
+    "train": {
+      "images": 3876,
+      "groups": 1107,
+      "step": 2523,
+      "stair": 1049,
+      "ramp": 100,
+      "grab_bar": 648
+    },
+    "val": {
+      "images": 831,
+      "groups": 255,
+      "step": 522,
+      "stair": 219,
+      "ramp": 21,
+      "grab_bar": 133
+    },
+    "test": {
+      "images": 831,
+      "groups": 244,
+      "step": 519,
+      "stair": 224,
+      "ramp": 22,
+      "grab_bar": 141
+    }
+  },
+  "rare_test_classes": [
+    "ramp"
+  ],
+  "prior_pilot_images_in_train": 144,
+  "split_sha256": "1d7e3abd37099a0952373d32c9c8523d2833ece3a0f70e5aefcaa3e655c72258",
+  "environment": {
+    "python": "3.13.14",
+    "numpy": "2.4.6",
+    "scipy": "1.18.0",
+    "pillow": "12.2.0"
+  },
+  "byte_identical_extra_copies": 0,
+  "numeric_id_block_width": 64
+}

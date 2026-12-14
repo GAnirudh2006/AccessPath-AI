@@ -1,0 +1,292 @@
+{
+  "model": "llama.cpp",
+  "n": 6,
+  "keyword_exact": 4,
+  "llm_exact": 1,
+  "cases": [
+    {
+      "question": "I use a manual wheelchair, need a step-free route and a 5 percent maximum grade.",
+      "expected": {
+        "profile": "Manual wheelchair",
+        "step_free": true,
+        "smooth": true,
+        "max_grade": 5
+      },
+      "keyword": {
+        "profile": "Manual wheelchair",
+        "step_free": true,
+        "smooth": true,
+        "max_grade": 5.0
+      },
+      "llm": {
+        "profile": "Manual wheelchair",
+        "step_free": true,
+        "smooth": true,
+        "max_grade": 5,
+        "unresolved": [
+          "5 percent maximum grade"
+        ]
+      },
+      "keyword_exact": true,
+      "llm_exact": true
+    },
+    {
+      "question": "Powered wheelchair, maximum grade 6%.",
+      "expected": {
+        "profile": "Powered wheelchair",
+        "step_free": true,
+        "smooth": false,
+        "max_grade": 6
+      },
+      "keyword": {
+        "profile": "Powered wheelchair",
+        "step_free": true,
+        "smooth": false,
+        "max_grade": 6.0
+      },
+      "llm": {
+        "profile": "Powered wheelchair",
+        "step_free": true,
+        "smooth": true,
+        "max_grade": 6,
+        "unresolved": [
+          "maximum grade 6%"
+        ]
+      },
+      "keyword_exact": true,
+      "llm_exact": false
+    },
+    {
+      "question": "I use a walking aid and prefer smooth surfaces.",
+      "expected": {
+        "profile": "Walking aid",
+        "step_free": false,
+        "smooth": true,
+        "max_grade": 12
+      },
+      "keyword": {
+        "profile": "Walking aid",
+        "step_free": false,
+        "smooth": true,
+        "max_grade": 12
+      },
+      "llm": {
+        "profile": "Walking aid",
+        "step_free": true,
+        "smooth": true,
+        "max_grade": 12,
+        "unresolved": [
+          "Manual wheelchair",
+          "Powered wheelchair"
+        ]
+      },
+      "keyword_exact": true,
+      "llm_exact": false
+    },
+    {
+      "question": "I get around with a cane. Stairs are fine but I want to avoid uneven ground.",
+      "expected": {
+        "profile": "Walking aid",
+        "step_free": false,
+        "smooth": true,
+        "max_grade": 12
+      },
+      "keyword": {
+        "profile": "Manual wheelchair",
+        "step_free": true,
+        "smooth": true,
+        "max_grade": 8
+      },
+      "llm": {
+        "profile": "Manual wheelchair",
+        "step_free": true,
+        "smooth": true,
+        "max_grade": 8,
+        "unresolved": [
+          "Uneven ground"
+        ]
+      },
+      "keyword_exact": false,
+      "llm_exact": false
+    },
+    {
+      "question": "My chair is electric. I want smooth pavement and at most 4 percent grade.",
+      "expected": {
+        "profile": "Powered wheelchair",
+        "step_free": true,
+        "smooth": true,
+        "max_grade": 4
+      },
+      "keyword": {
+        "profile": "Manual wheelchair",
+        "step_free": true,
+        "smooth": true,
+        "max_grade": 4.0
+      },
+      "llm": {
+        "profile": "Manual wheelchair",
+        "step_free": true,
+        "smooth": true,
+        "max_grade": 4,
+        "unresolved": [
+          "pavement",
+          "grade"
+        ]
+      },
+      "keyword_exact": false,
+      "llm_exact": false
+    },
+    {
+      "question": "Manual wheelchair, but rough surfaces are okay with me.",
+      "expected": {
+        "profile": "Manual wheelchair",
+        "step_free": true,
+        "smooth": false,
+        "max_grade": 8
+      },
+      "keyword": {
+        "profile": "Manual wheelchair",
+        "step_free": true,
+        "smooth": false,
+        "max_grade": 8
+      },
+      "llm": {
+        "profile": "Manual wheelchair",
+        "step_free": true,
+        "smooth": true,
+        "max_grade": 8,
+        "unresolved": [
+          "rough surfaces"
+        ]
+      },
+      "keyword_exact": true,
+      "llm_exact": false
+    }
+  ],
+  "tool_trace": [
+    {
+      "tool": "compare_routes",
+      "result": {
+        "distance": {
+          "meters": 187.7,
+          "ids": [
+            "4638"
+          ],
+          "flagged": 1,
+          "excluded_on_profile": 1
+        },
+        "barriers": {
+          "meters": 532.0,
+          "ids": [
+            "23364",
+            "19879",
+            "2500",
+            "12949"
+          ],
+          "flagged": 4,
+          "excluded_on_profile": 0
+        },
+        "evidence": {
+          "meters": 532.0,
+          "ids": [
+            "23364",
+            "19879",
+            "2500",
+            "12949"
+          ],
+          "flagged": 4,
+          "excluded_on_profile": 0
+        }
+      }
+    },
+    {
+      "tool": "inspect_segment",
+      "result": {
+        "segment": "12949",
+        "osm_way": 589533512,
+        "observations": [
+          {
+            "id": "111779",
+            "kind": "Obstacle",
+            "severity": 1,
+            "date": "2016-11",
+            "side": "left",
+            "confirmed": false,
+            "source": "Project Sidewalk",
+            "point": [
+              -77.04733276367188,
+              38.905670166015625
+            ]
+          },
+          {
+            "id": "111780",
+            "kind": "Obstacle",
+            "severity": 1,
+            "date": "2016-11",
+            "side": "left",
+            "confirmed": false,
+            "source": "Project Sidewalk",
+            "point": [
+              -77.04737854003906,
+              38.905643463134766
+            ]
+          },
+          {
+            "id": "111781",
+            "kind": "CurbRamp",
+            "severity": 1,
+            "date": "2016-11",
+            "side": "right",
+            "confirmed": false,
+            "source": "Project Sidewalk",
+            "point": [
+              -77.047119140625,
+              38.90558624267578
+            ]
+          },
+          {
+            "id": "111782",
+            "kind": "Obstacle",
+            "severity": 1,
+            "date": "2016-11",
+            "side": "left",
+            "confirmed": false,
+            "source": "Project Sidewalk",
+            "point": [
+              -77.0474624633789,
+              38.90549087524414
+            ]
+          },
+          {
+            "id": "111783",
+            "kind": "CurbRamp",
+            "severity": 1,
+            "date": "2016-11",
+            "side": "left",
+            "confirmed": false,
+            "source": "Project Sidewalk",
+            "point": [
+              -77.04743957519531,
+              38.905479431152344
+            ]
+          },
+          {
+            "id": "111787",
+            "kind": "Obstacle",
+            "severity": 1,
+            "date": "2016-11",
+            "side": "left",
+            "confirmed": false,
+            "source": "Project Sidewalk",
+            "point": [
+              -77.04754638671875,
+              38.90542221069336
+            ]
+          }
+        ],
+        "total_observations": 6
+      }
+    }
+  ],
+  "interpretation": "Exploratory hand-written examples. Exact match covers four settings; unresolved text is recorded separately."
+}

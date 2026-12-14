@@ -1,0 +1,16 @@
+{
+  "frozen_sha256": "1d7e3abd37099a0952373d32c9c8523d2833ece3a0f70e5aefcaa3e655c72258",
+  "seed": 1729,
+  "images": {
+    "train": 3876,
+    "test": 831,
+    "val": 831,
+    "small": 388
+  },
+  "tiny_padded": {
+    "test": 6,
+    "train": 10,
+    "val": 4
+  },
+  "size": 960
+}

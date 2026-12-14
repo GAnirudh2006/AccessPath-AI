@@ -1,0 +1,224 @@
+{
+  "model": "Qwen2.5-0.5B-Instruct Q4_K_M",
+  "runtime": "llama.cpp b13007 CPU",
+  "preference_input": "I use a manual wheelchair. I need step-free access and a maximum grade of 5 percent.",
+  "parsed": {
+    "profile": "Manual wheelchair",
+    "step_free": true,
+    "smooth": true,
+    "max_grade": 5,
+    "unresolved": [
+      "step_free",
+      "smooth"
+    ]
+  },
+  "preference_match": true,
+  "route_question": "Compare the three routes, then inspect a segment on the recommended route for the observations about it.",
+  "trace": [
+    {
+      "tool": "compare_routes",
+      "result": {
+        "distance": {
+          "meters": 187.7,
+          "ids": [
+            "4638"
+          ],
+          "flagged": 1,
+          "excluded_on_profile": 1
+        },
+        "barriers": {
+          "meters": 532.0,
+          "ids": [
+            "23364",
+            "19879",
+            "2500",
+            "12949"
+          ],
+          "flagged": 4,
+          "excluded_on_profile": 0
+        },
+        "evidence": {
+          "meters": 532.0,
+          "ids": [
+            "23364",
+            "19879",
+            "2500",
+            "12949"
+          ],
+          "flagged": 4,
+          "excluded_on_profile": 0
+        }
+      }
+    },
+    {
+      "tool": "inspect_segment",
+      "result": {
+        "segment": "4638",
+        "osm_way": 130788167,
+        "observations": [
+          {
+            "id": "111792",
+            "kind": "Obstacle",
+            "severity": 1,
+            "date": "2016-11",
+            "side": "right",
+            "confirmed": false,
+            "source": "Project Sidewalk",
+            "point": [
+              -77.04750061035156,
+              38.90519714355469
+            ]
+          },
+          {
+            "id": "111793",
+            "kind": "Obstacle",
+            "severity": 1,
+            "date": "2016-11",
+            "side": "right",
+            "confirmed": false,
+            "source": "Project Sidewalk",
+            "point": [
+              -77.04753875732422,
+              38.905174255371094
+            ]
+          },
+          {
+            "id": "112110",
+            "kind": "CurbRamp",
+            "severity": 1,
+            "date": "2016-10",
+            "side": "right",
+            "confirmed": false,
+            "source": "Project Sidewalk",
+            "point": [
+              -77.0486831665039,
+              38.90394973754883
+            ]
+          },
+          {
+            "id": "112111",
+            "kind": "Obstacle",
+            "severity": 1,
+            "date": "2016-10",
+            "side": "right",
+            "confirmed": false,
+            "source": "Project Sidewalk",
+            "point": [
+              -77.04864501953125,
+              38.903953552246094
+            ]
+          },
+          {
+            "id": "112112",
+            "kind": "Obstacle",
+            "severity": 1,
+            "date": "2016-10",
+            "side": "right",
+            "confirmed": false,
+            "source": "Project Sidewalk",
+            "point": [
+              -77.04869079589844,
+              38.90393829345703
+            ]
+          },
+          {
+            "id": "112196",
+            "kind": "CurbRamp",
+            "severity": 1,
+            "date": "2016-11",
+            "side": "left",
+            "confirmed": false,
+            "source": "Project Sidewalk",
+            "point": [
+              -77.04869079589844,
+              38.904178619384766
+            ]
+          },
+          {
+            "id": "112199",
+            "kind": "CurbRamp",
+            "severity": 1,
+            "date": "2016-11",
+            "side": "left",
+            "confirmed": false,
+            "source": "Project Sidewalk",
+            "point": [
+              -77.04776763916016,
+              38.905120849609375
+            ]
+          },
+          {
+            "id": "112200",
+            "kind": "Obstacle",
+            "severity": 1,
+            "date": "2016-11",
+            "side": "left",
+            "confirmed": false,
+            "source": "Project Sidewalk",
+            "point": [
+              -77.04779052734375,
+              38.90513610839844
+            ]
+          },
+          {
+            "id": "112201",
+            "kind": "CurbRamp",
+            "severity": 1,
+            "date": "2016-11",
+            "side": "right",
+            "confirmed": false,
+            "source": "Project Sidewalk",
+            "point": [
+              -77.04757690429688,
+              38.90513229370117
+            ]
+          },
+          {
+            "id": "112202",
+            "kind": "Obstacle",
+            "severity": 1,
+            "date": "2016-11",
+            "side": "right",
+            "confirmed": false,
+            "source": "Project Sidewalk",
+            "point": [
+              -77.04756164550781,
+              38.905120849609375
+            ]
+          },
+          {
+            "id": "112203",
+            "kind": "Obstacle",
+            "severity": 1,
+            "date": "2016-11",
+            "side": "right",
+            "confirmed": false,
+            "source": "Project Sidewalk",
+            "point": [
+              -77.0475082397461,
+              38.90516662597656
+            ]
+          },
+          {
+            "id": "182294",
+            "kind": "CurbRamp",
+            "severity": 1,
+            "date": "2016-11",
+            "side": "left",
+            "confirmed": false,
+            "source": "Project Sidewalk",
+            "point": [
+              -77.04782104492188,
+              38.90509033203125
+            ]
+          }
+        ],
+        "total_observations": 19
+      }
+    }
+  ],
+  "successful_tools": [
+    "compare_routes",
+    "inspect_segment"
+  ]
+}

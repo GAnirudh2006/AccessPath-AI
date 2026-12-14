@@ -1,0 +1,5 @@
+PASS: verified unique image assignments, group and block integrity, exact quotas, frozen SHA-256, duplicate links, and all 831 test nearest-neighbour distances.
+PASS: rederived 5538 group/split assignments from images.csv at the frozen seed.
+train 3876
+val 831
+test 831

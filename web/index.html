@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AccessPath AI · Route explorer</title><link rel="stylesheet" href="/ui.css"><script src="/ui.js" defer></script></head>
+<body><header><div class="brand"><span aria-hidden="true">↗</span> AccessPath <b>AI</b></div><a style="color:white" href="/vision">Detector evaluation</a></header>
+<main><section class="intro"><h1>Route explorer</h1><p>Compare distance, barriers and uncertainty across the Golden Triangle street network.</p></section>
+<div class="workspace"><aside><h2>Plan a route</h2><form id="form">
+<label for="start">From</label><select id="start"></select><label for="end">To</label><select id="end"></select>
+<label for="profile">Mobility profile</label><select id="profile"></select>
+<label class="check"><input id="step_free" type="checkbox"> Require a step-free route</label>
+<label class="check"><input id="smooth" type="checkbox"> Prefer smoother surfaces</label>
+<label for="max_grade">Maximum estimated grade (%)</label><input id="max_grade" type="number" min="0" max="100" step=".1" required>
+<button>Compare routes</button></form>
+<section id="assistant" hidden><h2>Preference edits</h2><label for="question">Try “avoid stairs and maximum grade 5%”</label><textarea id="question" maxlength="800"></textarea><button id="parse">Preview preferences</button><button id="ask">Inspect route evidence</button><pre id="trace"></pre></section>
+</aside><article><div class="maphead"><div><h2>Street network</h2><p id="network"></p></div><div class="legend"><i></i> Selected route</div></div>
+<canvas id="map" aria-label="Map of selected route. Use the intersection and segment controls for keyboard access."></canvas>
+<div class="mapfooter"><span>© OpenStreetMap contributors · Project Sidewalk · USGS 3DEP</span><span>North ↑</span></div>
+<h2>Route comparison</h2><div id="routes" role="group" aria-label="Display a route"></div>
+<div role="status" id="status"></div><h2>Segment evidence</h2><label for="segment">Inspect a mapped street segment</label><select id="segment"></select>
+<div id="evidence"></div><button class="secondary" id="close">Simulate closure</button> <button class="secondary" id="reset">Clear closures</button>
+<p id="closures"></p></article></div><footer>Research prototype using historical street-level observations. Sidewalk continuity and present-day conditions need local verification.</footer></main></body></html>
+
