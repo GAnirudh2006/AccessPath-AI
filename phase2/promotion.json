@@ -1,0 +1,15 @@
+{
+  "baseline": 0.35454993948501584,
+  "seed42": 0.360095512163713,
+  "size1280": 0.3571038686089088,
+  "gain": 0.002553929123892962,
+  "required": 0.015,
+  "checks": {
+    "gain": false,
+    "step_recall": true,
+    "step_AP": true,
+    "stair_recall": true,
+    "stair_AP": true
+  },
+  "decision": "retain 960; negative finding for 1280"
+}

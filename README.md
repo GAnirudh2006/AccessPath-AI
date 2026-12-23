@@ -13,7 +13,7 @@
 
 ### Phase 1 selection for Version 8
 
-- `size_s_cap15` was selected by the pre-committed rule with validation mAP@50-95 of `0.266522` and Recall of `0.382145`. The `+0.0076` mAP@50-95 margin over `size_s` is noise-level on a single seed. Its mAP@50 is slightly lower (`0.3865` vs `0.3897`). The selected `fits/size_s_cap15/weights/best.pt` has SHA-256 `38090ccf823dc948119c367015b53235d21e0d4c08aa8ae1b8ee8251fadb82b3`.
+- `size_s_cap15` was selected by the rule above (fixed prior to per-class inspection, `size_s_cap15`, and the test) with validation mAP@50-95 of `0.266522` and Recall of `0.382145`. The `+0.0076` mAP@50-95 margin over `size_s` is noise-level on a single seed. Its mAP@50 is slightly lower (`0.3865` vs `0.3897`). The selected `fits/size_s_cap15/weights/best.pt` has SHA-256 `38090ccf823dc948119c367015b53235d21e0d4c08aa8ae1b8ee8251fadb82b3`.
 - Macro Precision dropped to `0.450` from `0.717` for `size_s`. One likely contributor is how Ultralytics reports precision at the F1-optimal operating point for a class with zero predictions there. Earlier runs reported ramp P of `1.0` with zero recall, while the combo reported P of `0.0`. The aggregate reports alone cannot establish the cause. F1-optimal Recall is a weak single-seed tie-breaker.
 - Ramp AP@50 is `0.004` on 21 validation boxes. Ramp detection remains unsolved and is the top priority for Phase 2.
 - `small_steps` was **skipped by decision** (not run) due to the compute budget. Without the equal-update control, the step-count confound remains in the data-scaling comparison.
@@ -45,11 +45,11 @@ Ramp detection is not supported in v1: insufficient data (100 train boxes) and n
 - **Secondary criterion.** At confidence 0.25, small-bucket recall must strictly improve for both step and stair over the 960px seed-1729 baseline. Neither class's AP@50-95 may fall by more than 0.02. Use the frozen training-area cutoffs and the validation diagnostics matching protocol. Ramp is excluded from both criteria.
 - **Decision.** Promote 1280px only if both criteria pass. Report a promoted model on validation only. Otherwise retain 960px and log the completed 1280px comparison as a negative finding. The test set stays closed permanently. Headline test metrics belong to the 960px Phase 1 checkpoint.
 
-**Promotion rule provenance.** This rule was written locally in `README.md` on 2026-12-18 at 11:46:50 IST (06:16:50 UTC), before `seed42` finished and before the 2026-12-21 1280px run. It was not committed to Git before launch. Its first Git commit is planned for Phase 2 close.
+**Promotion rule provenance.** This rule was written locally in `README.md` on 2026-12-18 at 11:46:50 IST (06:16:50 UTC), before `seed42` finished and before the 2026-12-21 1280px run. It was not committed to Git before launch. Its first Git commit was recorded in the `phase2-complete` closeout commit (`3132c5b`).
 
 ### Phase 2 Results (Validation Only — Test Set Remains Closed)
 
-> The run summary supplied at Phase 2 close is the source for the new training runs, timings, GPU memory, archive checks and checkpoint comparisons. The repository contains the [baseline](phase2/baseline.json), [protocol](phase2/protocol.json), [validation diagnostics](phase2/results.md) and [review records](phase2/error_review.csv).
+> The repository contains the [baseline](phase2/baseline.json), [protocol](phase2/protocol.json), [promotion verdict](phase2/promotion.json), [seed42 metrics](phase2/metrics/seed42/metrics.json), [1280px metrics](phase2/metrics/size_s_cap15_1280/metrics.json), [validation diagnostics](phase2/results.md), and [review records](phase2/error_review.csv). Raw training logs, timings, GPU memory, archive checks, and checkpoint tensor comparisons come from the backed-up `phase2-state.zip` archive (and `phase1-state (8).zip` for the baseline).
 
 All Phase 2 evaluations use the 831-image / 895-instance validation split (`conf=0.001, iou=0.7` for AP; `conf=0.25` for size buckets). The held-out test set was evaluated once in Phase 1 (`phase1-complete`, `test-started.json` present once in `phase1-state (8).zip`, zero test artifacts in `phase2-state.zip`).
 
@@ -96,7 +96,7 @@ Counts are reported **per stratum only**—do not pool into overall percentages,
 | `stair_as_step` | `stair` | 4 | 0 | 0 | **4** | 0 | 0 | All 4 are 2-step flights (`conf 0.347–0.815`). **`91520` and `91521` are two angles of the same entrance inside `val`.** |
 | `step_as_stair` | `step` | 1 | 1 | 0 | 0 | 0 | 0 | Single step misclassified as `stair` (`39299`, `conf=0.301`). |
 
-- **No edits to `val` labels:** `79133`, `10917`, and `12461` are documented above only; modifying evaluation labels post-hoc would invalidate pre-committed comparisons.
+- **No edits to `val` labels:** `79133`, `10917`, and `12461` are documented above only; modifying evaluation labels post-hoc would invalidate comparisons against earlier runs.
 - **Multi-view duplicate within validation:** `91520` and `91521` capture the same 2-step entrance from two angles inside `val`. Perceptual hashing can miss multi-view duplicates, so similar pairs may straddle train and test—making both `val` and `test` potentially optimistic.
 - **Tentative operating note (for any future prototype):** Exclude `ramp` completely (`unsupported in v1`). Reference `phase2/results.md` for precision/recall trade-offs (`conf 0.25–0.30` balances F1 on `step`, `stair`, and `grab_bar`).
 
