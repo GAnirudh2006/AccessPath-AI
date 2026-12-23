@@ -30,11 +30,83 @@ The selected `size_s_cap15` checkpoint was evaluated once on 831 held-out images
 | grab_bar | 133 | 0.321858 | 0.193291 | 0.484142 | 0.368421 | 141 | 0.457631 | 0.278182 | 0.627450 | 0.446809 |
 | ramp | 21 | 0.003839 | 0.002436 | 0.000000 | 0.000000 | 22 | 0.026941 | 0.016963 | 1.000000 | 0.000000 |
 
+- **Interpreting the gap.** The +5.79 percentage-point test advantage in mAP@50 does not establish better generalization. Sampling variation across two 831-image splits, split balancing, or same-location leakage under the random split with perceptual-hash filtering could explain it.
 - **Ramp support and precision artifact.** Only 22 test boxes represent ramps, so ramp AP is uncertain. At each split's F1-optimal threshold, ramp recall was zero. Reported ramp precision rose from 0.0 to 1.0, accounting for **+25 percentage points** of the 30.93-point increase in macro precision because each class carries one quarter of the weight. Ramp detection still failed at that operating point.
 - **Geographically unverified split.** The split is effectively random with near-duplicate filtering. Photos of the same location may occur across splits, so test mAP may be optimistic.
 - **Phase 2 uses validation only.** The Version 8 test benchmark is frozen. All upcoming error analysis, tuning, threshold selection and model comparisons use validation data only. The held-out set stays closed.
 
 The Version 8 archive reports are `metrics/size_s_cap15_best/metrics.json` and `metrics/final/metrics.json`. Instance counts come from `phase0/evidence/frozen_split.csv` and `phase0/evidence/boxes.csv`.
+
+### Phase 2 promotion rule fixed before training
+
+Ramp detection is not supported in v1: insufficient data (100 train boxes) and no reliable detections on val or test (0/11 large val ramps at conf 0.25; 1 TP vs 47 FPs at conf 0.05). Ramp outputs are excluded from any downstream use.
+
+- **Primary criterion.** Compare validation mAP@50-95 against the 960px `size_s_cap15` baseline (seed 1729, published four-class score `0.2665`). Exclude ramp from every term by averaging AP@50-95 over step, stair and grab_bar for each checkpoint. The resulting three-class baseline is `0.354550` (rounded). The 1280px gain must be `>= max(0.015, 2 * abs(seed42 - seed1729))`, where both seed scores use 960px. A two-seed noise estimate is crude.
+- **Secondary criterion.** At confidence 0.25, small-bucket recall must strictly improve for both step and stair over the 960px seed-1729 baseline. Neither class's AP@50-95 may fall by more than 0.02. Use the frozen training-area cutoffs and the validation diagnostics matching protocol. Ramp is excluded from both criteria.
+- **Decision.** Promote 1280px only if both criteria pass. Report a promoted model on validation only. Otherwise retain 960px and log the completed 1280px comparison as a negative finding. The test set stays closed permanently. Headline test metrics belong to the 960px Phase 1 checkpoint.
+
+**Promotion rule provenance.** This rule was written locally in `README.md` on 2026-12-18 at 11:46:50 IST (06:16:50 UTC), before `seed42` finished and before the 2026-12-21 1280px run. It was not committed to Git before launch. Its first Git commit is planned for Phase 2 close.
+
+### Phase 2 Results (Validation Only — Test Set Remains Closed)
+
+> The run summary supplied at Phase 2 close is the source for the new training runs, timings, GPU memory, archive checks and checkpoint comparisons. The repository contains the [baseline](phase2/baseline.json), [protocol](phase2/protocol.json), [validation diagnostics](phase2/results.md) and [review records](phase2/error_review.csv).
+
+All Phase 2 evaluations use the 831-image / 895-instance validation split (`conf=0.001, iou=0.7` for AP; `conf=0.25` for size buckets). The held-out test set was evaluated once in Phase 1 (`phase1-complete`, `test-started.json` present once in `phase1-state (8).zip`, zero test artifacts in `phase2-state.zip`).
+
+- **Final retained model:** **`size_s_cap15` (960px, seed 1729)** — SHA-256 `38090ccf823dc948119c367015b53235d21e0d4c08aa8ae1b8ee8251fadb82b3`.
+- **Reported verdict (`promotion.json` in the run state):** **`retain 960; negative finding for 1280`.**
+
+#### Run Comparison & Compute Cost (`Tesla T4`, 30 epochs, `batch=4, amp=False, AdamW`)
+
+| Run | `imgsz` | Seed | 4-cls `mAP@50` | 4-cls `mAP@50-95` | 3-cls `AP@50-95` (excl. `ramp`) | `step` / `stair` / `grab_bar` `AP@50-95` | Train Time | `GPU_mem` | Standalone Val Inf |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `size_s_cap15` (baseline) | 960 | 1729 | 0.386518 | 0.266522 | **0.354550** | 0.282685 / 0.587674 / 0.193291 | 3.052 h | 5.52G | 25.4 ms (27.9 ms tot) |
+| `seed42` (noise ref) | 960 | 42 | 0.401178 | 0.280479 | **0.360096** | 0.268194 / 0.593767 / 0.218326 | 2.799 h | 5.52G | 23.4 ms (26.0 ms tot) |
+| `size_s_cap15_1280` | 1280 | 1729 | 0.408369 | 0.271861 | **0.357104** | 0.280101 / 0.570698 / 0.220513 | 5.246 h | 7.60G | 45.7 ms (49.1 ms tot) |
+
+- **Two-seed noise estimate (960px, `seed42` − baseline):** `0.005546` on 3-class `AP@50-95` (`0.013958` on 4-class `mAP@50-95`). A two-seed estimate is crude and does not bound tail variance.
+- **Compute trade-off:** Moving `960 → 1280` (same seed `1729`) cost **1.72×** training wall time (`3.052 h → 5.246 h`), **1.38×** peak training VRAM (`5.52G → 7.60G`), and **1.80×** standalone val inference time (`25.4 ms → 45.7 ms`; end-of-training val `21.2 ms → 35.8 ms`, `1.69×`).
+- **Checkpoint hash note:** In `seed42` and `size_s_cap15_1280`, the raw SHA-256 of `best.pt` (`5153c6dc0390...a4ac` and `41f5907e411f...60a1`) differs from the corresponding `<stage>-progress.json` pre-strip `last.pt` hash (`7d1acf83ba0b...4467` and `60ba7cd25d8c...3798`) after Ultralytics stripped and re-saved checkpoint weights on export. The reported `torch.equal` check found identical `state_dict` tensors between `best.pt` and `last.pt` in both runs.
+- **Epoch-30 precision artifact:** `size_s_cap15_1280` `results.csv` reports `0.71426` precision at epoch 30 with reported `ramp` recall of `0.0` (0/21) and precision of `1.0` at that operating point.
+
+#### Five Promotion Criteria (`size_s_cap15_1280` vs baseline, same seed `1729`)
+
+| Criterion | Baseline (960) | `1280px` | Delta / Value | Threshold | Result |
+| --- | :---: | :---: | :---: | :---: | :---: |
+| 1. Primary 3-class `AP@50-95` gain | 0.354550 | 0.357104 | **+0.002554** | `>= max(0.015, 2 × 0.005546) = 0.015000` | **FAIL** |
+| 2. Small `step` recall (`conf=0.25`) | 58 / 211 (0.2749) | 64 / 211 (0.3033) | +6 boxes (+0.0284) | strictly `> 0` | PASS |
+| 3. Small `stair` recall (`conf=0.25`) | 11 / 35 (0.3143) | 13 / 35 (0.3714) | +2 boxes (+0.0571) | strictly `> 0` | PASS *(low-res)* |
+| 4. `step` `AP@50-95` change | 0.282685 | 0.280101 | −0.002584 | `>= −0.020` (margin +0.017416) | PASS |
+| 5. `stair` `AP@50-95` change | 0.587674 | 0.570698 | −0.016975 | `>= −0.020` (margin +0.003025) | PASS *(low-res)* |
+
+The reported stair delta and margin may differ by 0.000001 from calculations using the displayed AP values because of rounding.
+
+Two criteria were low-resolution (small `stair` passed by +2 boxes on 35 instances; `stair` `AP@50-95` cleared the −0.020 floor by only +0.003025). The small-object recall gains (+6 `step`, +2 `stair`) are suggestive only; the overall 3-class lift (+0.002554) is smaller than the observed 960px seed variation (+0.005546).
+
+#### Manual Error Review (`phase2/error_review.csv`, 35 Stratified Validation Images)
+
+Counts are reported **per stratum only**—do not pool into overall percentages, because the six strata were hand-selected to inspect specific failure modes. Method caveats: (1) single annotator, (2) not blinded to model predictions, (3) `background_fp` (`n=10`) samples only the 10 highest-confidence `step` false positives (`conf 0.693–0.862`), not a random draw of all 287 `step` FPs at `conf=0.25`.
+
+| Stratum (`error_type`) | Class | `n` | `true_model_failure` | `tiny_object` | `ambiguous_class` | `label_noise` | `occlusion` | Key Finding |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | --- |
+| `background_fp` | `step` | 10 | **9** | 0 | 0 | 1 | 0 | 9/10 genuine look-alike edge errors (5 storefront/window ledges, 2 grates/seams, 1 wall plinth, 1 door-frame bar); only 1 unlabeled step (`12461`). Label noise did **not** drive high-conf `step` FPs. |
+| `missed_step` | `step` | 10 | 1 | **5** | 0 | 2 | 2 | 7/10 scale/visibility (`tiny_object` + `occlusion`), matching size-bucket drop (`27.5% → 74.1%`). 2 oversized street-curb GT boxes (`79133`, `10917`) left unedited in `val`. |
+| `missed_grab_bar` | `grab_bar` | 5 | **3** | 1 | 0 | 0 | 1 | 2 clear unobstructed misses (`13859`, `37409`), 1 lens-flare washout (`95158`). |
+| `low_conf_ramp` | `ramp` | 5 | **5** | 0 | 0 | 0 | 0 | All 5 localized (fully or partially) at `conf 0.0010–0.0078`: under-confident, not blind. |
+| `stair_as_step` | `stair` | 4 | 0 | 0 | **4** | 0 | 0 | All 4 are 2-step flights (`conf 0.347–0.815`). **`91520` and `91521` are two angles of the same entrance inside `val`.** |
+| `step_as_stair` | `step` | 1 | 1 | 0 | 0 | 0 | 0 | Single step misclassified as `stair` (`39299`, `conf=0.301`). |
+
+- **No edits to `val` labels:** `79133`, `10917`, and `12461` are documented above only; modifying evaluation labels post-hoc would invalidate pre-committed comparisons.
+- **Multi-view duplicate within validation:** `91520` and `91521` capture the same 2-step entrance from two angles inside `val`. Perceptual hashing can miss multi-view duplicates, so similar pairs may straddle train and test—making both `val` and `test` potentially optimistic.
+- **Tentative operating note (for any future prototype):** Exclude `ramp` completely (`unsupported in v1`). Reference `phase2/results.md` for precision/recall trade-offs (`conf 0.25–0.30` balances F1 on `step`, `stair`, and `grab_bar`).
+
+#### Future Work
+
+- **Hard-negative mining for `step`** targeting horizontal architectural look-alikes (storefront ledges, grates, seams, wall plinths).
+- **`ramp` data collection or oversampling** (currently 100 training boxes; model is under-confident rather than blind).
+- **Location-aware train/val/test splits** (grouping multi-view photos of the same entrance/venue).
+
+[Model card for the retained 960px detector](MODEL_CARD.md)
 
 ### Data-Scaling Baseline Caveat (`small` vs `train`)
 

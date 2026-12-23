@@ -1,0 +1,36 @@
+﻿image_id,class,error_type,conf,tag,notes
+39299,step,step_as_stair,0.300524,true_model_failure,single step accurately boxed; model misclassified as stair at 0.30 conf
+37995,stair,stair_as_step,0.347103,ambiguous_class,two concrete risers accurately boxed; model predicted step at 0.35 conf
+453,stair,stair_as_step,0.815123,ambiguous_class,two steps to enter (concrete step plus door-level step); model predicted single step at 0.82 conf
+91520,stair,stair_as_step,0.593274,ambiguous_class,2-step flight at bottom-left edge; model boxed upper step only and predicted step at 0.59 conf
+91521,stair,stair_as_step,0.603424,ambiguous_class,same 2-step entrance as 91520 from wider angle; model predicted step at 0.60 conf
+7452,ramp,low_conf_ramp,0.001004,true_model_failure,clear unobstructed cobblestone ramp localized well but near-zero conf (0.001); rare-class underconfidence
+52959,ramp,low_conf_ramp,0.00104,true_model_failure,clear temporary ramp over stairs localized accurately but near-zero conf (0.001); rare-class underconfidence
+76247,ramp,low_conf_ramp,0.007762,true_model_failure,clear unobstructed ramp; model boxed only lower half with near-zero conf (0.0078)
+39578,ramp,low_conf_ramp,0.003485,true_model_failure,clear unobstructed metal ramp localized accurately but near-zero conf (0.0035); rare-class underconfidence
+132964,ramp,low_conf_ramp,0.001614,true_model_failure,clear wide entrance ramp; model boxed right two-thirds with near-zero conf (0.0016); rare-class underconfidence
+130855,step,background_fp,0.861827,true_model_failure,false positive at 0.86 conf on raised stone ledge under storefront display window (not a doorway step)
+39598,step,background_fp,0.787109,true_model_failure,false positive on concrete window-base ledge and flush grate to the right of the doorway
+12461,step,background_fp,0.75216,label_noise,real doorway step in bottom-right corner missed by annotator; model prediction (0.75 conf) is valid
+36333,step,background_fp,0.751856,true_model_failure,false positive on flush metal seam between black doormat and white doorway tiles
+13449,step,background_fp,0.739562,true_model_failure,false positive on thin 3-4 cm ledge under storefront window (actual doorway beside it is flat)
+17391,step,background_fp,0.73502,true_model_failure,false positive on flat drainage grate and tile-to-paver seam mimicking a step edge
+38337,step,background_fp,0.725015,true_model_failure,false positive on sloped concrete wall base/plinth along sidewalk mimicking a step edge
+4815,step,background_fp,0.71959,true_model_failure,false positive on bottom bar of open metal door frame over flat pavement
+129286,step,background_fp,0.697078,true_model_failure,false positive on dark stone plinth/ledge under storefront display window beside the entrance door
+37961,step,background_fp,0.693096,true_model_failure,false positive on low storefront window-base ledge flush with pavement
+37999,step,missed_step,,tiny_object,tiny low doorstep lip at bottom edge of frame in front of mat; missed by model
+90849,step,missed_step,,tiny_object,thin metal doorway threshold strip at top of staircase missed by model; main stairs not the missed box
+30699,step,missed_step,,tiny_object,razor-thin low doorway threshold step in deep shadow missed by model
+6365,step,missed_step,,tiny_object,microscopic distant step far down the street in shadow; foreground shop step not the missed box
+9927,step,missed_step,,occlusion,tiny step cut off at extreme bottom-right frame corner
+79133,step,missed_step,,label_noise,full-width GT box over long flat street/parking-lot curb rather than a localized doorway step
+94892,step,missed_step,,true_model_failure,bottom step of curved wooden structure missed by model; low-contrast wood-on-wood and atypical scene
+10917,step,missed_step,,label_noise,"oversized GT box covers entire lower half of frame (road, cars, sidewalk) for a long diagonal street curb"
+134436,step,missed_step,,occlusion,tiny shadowed curb/step sliver visible only beneath parked van undercarriage; missed by model
+1950,step,missed_step,,tiny_object,subtle low-contrast elevated platform edge on pavement; hard to spot
+13859,grab_bar,missed_grab_bar,,true_model_failure,clear unobstructed white handrail on right side of stairs missed by model
+37409,grab_bar,missed_grab_bar,,true_model_failure,clear handrail segment in green box missed by model
+1079,grab_bar,missed_grab_bar,,occlusion,left silver handrail viewed almost head-on and partly hidden in bush
+125132,grab_bar,missed_grab_bar,,tiny_object,tiny narrow railing segment tucked in dark shadow at far bottom-right edge missed by model
+95158,grab_bar,missed_grab_bar,,true_model_failure,diagonal metal handrail missed by model; heavy lens flare/glare washing out contrast across the rail

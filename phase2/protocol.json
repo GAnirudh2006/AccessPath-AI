@@ -1,0 +1,13 @@
+{
+  "train_images": 3876,
+  "train_boxes": 4320,
+  "normalized_area": [
+    0.005638250216500003,
+    0.031338925163215396
+  ],
+  "seed": 1729,
+  "nms_iou": 0.7,
+  "match_iou": 0.5,
+  "review_conf": 0.25,
+  "checkpoint": "38090ccf823dc948119c367015b53235d21e0d4c08aa8ae1b8ee8251fadb82b3"
+}

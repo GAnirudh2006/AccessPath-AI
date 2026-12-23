@@ -1,0 +1,69 @@
+{
+  "contract": {
+    "config": {
+      "nbs": 4,
+      "epochs": 30,
+      "imgsz": 960,
+      "batch": 4,
+      "optimizer": "AdamW",
+      "lr0": 0.001,
+      "lrf": 0.01,
+      "seed": 1729,
+      "deterministic": true,
+      "workers": 2,
+      "amp": false,
+      "patience": 0,
+      "save": true,
+      "save_period": 5,
+      "plots": true,
+      "cache": false,
+      "device": 0,
+      "data": "/kaggle/working/accesspath-run/data/cap15.yaml",
+      "project": "/kaggle/working/accesspath-run/fits",
+      "name": "size_s_cap15",
+      "exist_ok": true
+    },
+    "split": "1d7e3abd37099a0952373d32c9c8523d2833ece3a0f70e5aefcaa3e655c72258",
+    "initial_sha256": "1f47a78bf100391c2a140b7ac73a1caae18c32779be7d310658112f7ac9aa78a",
+    "train_list_sha256": "9c614c18c19bc005922a6d964ed0d15188976ea45224ac072c4627ab8e7a2e8e"
+  },
+  "validation": {
+    "ramp_support": 21,
+    "split": "val",
+    "checkpoint_sha256": "38090ccf823dc948119c367015b53235d21e0d4c08aa8ae1b8ee8251fadb82b3",
+    "mAP50": 0.3865179704552707,
+    "mAP50_95": 0.2665215172409547,
+    "precision": 0.4500672504377771,
+    "recall": 0.3821448894634634,
+    "per_class": {
+      "step": {
+        "precision": 0.5376114773090371,
+        "recall": 0.4386973180076628,
+        "AP50": 0.45353627013389347,
+        "AP50_95": 0.28268475824399913
+      },
+      "stair": {
+        "precision": 0.7785154942588793,
+        "recall": 0.7214611872146118,
+        "AP50": 0.7668381055996452,
+        "AP50_95": 0.5876736283131213
+      },
+      "ramp": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "AP50": 0.003839293377380428,
+        "AP50_95": 0.0024362505087710757
+      },
+      "grab_bar": {
+        "precision": 0.4841420301831921,
+        "recall": 0.3684210526315789,
+        "AP50": 0.3218582127101637,
+        "AP50_95": 0.19329143189792716
+      }
+    },
+    "small": {
+      "step": 0.27488151658767773,
+      "stair": 0.3142857142857143
+    }
+  }
+}
