@@ -1,0 +1,100 @@
+[
+  {
+    "photo": "000000453",
+    "torch": 1,
+    "onnx": 1,
+    "matched": 1,
+    "min_iou": 0.9999993968551747,
+    "max_delta": 6.556510925292969e-07,
+    "classes": [
+      "stair"
+    ],
+    "public": 1
+  },
+  {
+    "photo": "000039299",
+    "torch": 1,
+    "onnx": 1,
+    "matched": 1,
+    "min_iou": 0.9999993838833465,
+    "max_delta": 0.0,
+    "classes": [
+      "stair"
+    ],
+    "public": 1
+  },
+  {
+    "photo": "000091520",
+    "torch": 0,
+    "onnx": 0,
+    "matched": 0,
+    "min_iou": null,
+    "max_delta": null,
+    "classes": [],
+    "public": 0
+  },
+  {
+    "photo": "000130855",
+    "torch": 2,
+    "onnx": 2,
+    "matched": 2,
+    "min_iou": 0.999997895437534,
+    "max_delta": 3.5762786865234375e-07,
+    "classes": [
+      "step",
+      "step"
+    ],
+    "public": 2
+  },
+  {
+    "photo": "000013859",
+    "torch": 5,
+    "onnx": 5,
+    "matched": 5,
+    "min_iou": 0.9999950102971988,
+    "max_delta": 1.3709068298339844e-06,
+    "classes": [
+      "stair",
+      "grab_bar",
+      "grab_bar",
+      "grab_bar",
+      "grab_bar"
+    ],
+    "public": 5
+  },
+  {
+    "photo": "000037409",
+    "torch": 0,
+    "onnx": 0,
+    "matched": 0,
+    "min_iou": null,
+    "max_delta": null,
+    "classes": [],
+    "public": 0
+  },
+  {
+    "photo": "000125132",
+    "torch": 1,
+    "onnx": 1,
+    "matched": 1,
+    "min_iou": 0.9999986449161181,
+    "max_delta": 1.4901161193847656e-07,
+    "classes": [
+      "step"
+    ],
+    "public": 1
+  },
+  {
+    "photo": "000007452",
+    "torch": 2,
+    "onnx": 2,
+    "matched": 2,
+    "min_iou": 0.9999990071104042,
+    "max_delta": 4.76837158203125e-07,
+    "classes": [
+      "step",
+      "step"
+    ],
+    "public": 2
+  }
+]

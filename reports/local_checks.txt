@@ -1,0 +1,25 @@
+Windows, Python 3.13.14, local verified ONNX. One process, one sample. Timings vary.
+Development / python -B -m pytest tests -q --tb=short -rs
+..................................                                       [100%]
+34 passed in 95.86s (0:01:35)
+Clean runtime / pytest supplied separately via PYTHONPATH / python -B -m pytest tests -q --tb=short -rs
+......................s...........                                       [100%]
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_live.py:149: could not import 'ultralytics': No module named 'ultralytics'
+33 passed, 1 skipped in 24.89s
+Runtime only / python -B -m reports.runtime_probe
+AppTest cold seconds 2.3909138000017265
+first Stairs CPU ms 567.7301999967312
+torch and ultralytics absent
+route distances ['811.4 m', '811.4 m', '823.0 m']
+peak working set MiB 310.34765625
+Runtime / pip check
+No broken requirements found.
+Runtime packages
+folium==0.20.0
+numpy==2.5.5
+onnxruntime==1.32.0
+opencv-python-headless==4.14.0.94
+pillow==13.0.0
+streamlit==1.69.0
+streamlit-folium==0.28.1

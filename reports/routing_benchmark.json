@@ -1,0 +1,2513 @@
+{
+  "seed": 1729,
+  "sidewalk": {
+    "nodes": 2026,
+    "edges": 2253,
+    "components": [
+      2017,
+      6,
+      3
+    ],
+    "largest_share": 0.9955577492596249,
+    "pairs": [
+      [
+        "2791267469",
+        "8385417348"
+      ],
+      [
+        "10590336102",
+        "11110817351"
+      ],
+      [
+        "11593546446",
+        "11639490632"
+      ],
+      [
+        "11009654096",
+        "3011762690"
+      ],
+      [
+        "11009653781",
+        "11009654122"
+      ],
+      [
+        "11076193208",
+        "7814277240"
+      ],
+      [
+        "11079042244",
+        "12307625247"
+      ],
+      [
+        "7599438695",
+        "7998510289"
+      ],
+      [
+        "11009654174",
+        "11076171070"
+      ],
+      [
+        "6927560699",
+        "9771027068"
+      ],
+      [
+        "11009654068",
+        "9136839307"
+      ],
+      [
+        "6918454503",
+        "6927560761"
+      ],
+      [
+        "11639490629",
+        "1322713778"
+      ],
+      [
+        "10096094608",
+        "14410647708"
+      ],
+      [
+        "11079042259",
+        "11593546444"
+      ],
+      [
+        "11079042227",
+        "11110817310"
+      ],
+      [
+        "3957027428",
+        "6918454524"
+      ],
+      [
+        "49809212",
+        "6918454581"
+      ],
+      [
+        "11110817350",
+        "14459723809"
+      ],
+      [
+        "11079042222",
+        "1322713778"
+      ],
+      [
+        "11009654205",
+        "11110817330"
+      ],
+      [
+        "11009653777",
+        "6927554574"
+      ],
+      [
+        "11009653769",
+        "13571373583"
+      ],
+      [
+        "6927560719",
+        "8620062800"
+      ],
+      [
+        "14040051203",
+        "4119582700"
+      ],
+      [
+        "11009653868",
+        "9776739066"
+      ],
+      [
+        "13146872856",
+        "9776764946"
+      ],
+      [
+        "6927560717",
+        "9470731654"
+      ],
+      [
+        "11079042273",
+        "9136839242"
+      ],
+      [
+        "14080897967",
+        "633969049"
+      ],
+      [
+        "13441714960",
+        "9776739076"
+      ],
+      [
+        "6918512290",
+        "9776764917"
+      ],
+      [
+        "11078023616",
+        "11079042220"
+      ],
+      [
+        "6918512308",
+        "9776739085"
+      ],
+      [
+        "10096094607",
+        "13436114361"
+      ],
+      [
+        "11076171082",
+        "13571332123"
+      ],
+      [
+        "9776739082",
+        "9776764927"
+      ],
+      [
+        "11593546447",
+        "6927554583"
+      ],
+      [
+        "6935543112",
+        "9776739098"
+      ],
+      [
+        "11609369059",
+        "13918203451"
+      ],
+      [
+        "11110817357",
+        "11593396344"
+      ],
+      [
+        "11009654224",
+        "11217729460"
+      ],
+      [
+        "10096094611",
+        "11065841521"
+      ],
+      [
+        "11009653901",
+        "11079042306"
+      ],
+      [
+        "11009654182",
+        "9136839332"
+      ],
+      [
+        "11009654103",
+        "11593546445"
+      ],
+      [
+        "11076171083",
+        "9776739091"
+      ],
+      [
+        "11608983360",
+        "13436114346"
+      ],
+      [
+        "11009653889",
+        "4119577985"
+      ],
+      [
+        "11217729468",
+        "7998460556"
+      ]
+    ],
+    "modes": {
+      "distance": {
+        "found": 50,
+        "unreachable": 0,
+        "mean": 1.0,
+        "median": 1.0,
+        "maximum": 1.0,
+        "mean_ms": 10.13022000042838
+      },
+      "barriers": {
+        "found": 49,
+        "unreachable": 1,
+        "mean": 1.0,
+        "median": 1.0,
+        "maximum": 1.0,
+        "mean_ms": 12.820497999491636
+      },
+      "evidence": {
+        "found": 49,
+        "unreachable": 1,
+        "mean": 1.0043567909784643,
+        "median": 1.0,
+        "maximum": 1.0823993886907792,
+        "mean_ms": 26.72023600054672
+      }
+    },
+    "reroutes": {
+      "step": 47,
+      "stair": 48
+    },
+    "trials": [
+      {
+        "pair": [
+          "2791267469",
+          "8385417348"
+        ],
+        "kind": "step",
+        "segment": "1064541593-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "2791267469",
+          "8385417348"
+        ],
+        "kind": "stair",
+        "segment": "1064541593-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "10590336102",
+          "11110817351"
+        ],
+        "kind": "step",
+        "segment": "1185208168-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "10590336102",
+          "11110817351"
+        ],
+        "kind": "stair",
+        "segment": "1185208168-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11593546446",
+          "11639490632"
+        ],
+        "kind": "step",
+        "segment": "1136063859-7",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11593546446",
+          "11639490632"
+        ],
+        "kind": "stair",
+        "segment": "1136063859-7",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11009654096",
+          "3011762690"
+        ],
+        "kind": "step",
+        "segment": "738889236-5",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11009654096",
+          "3011762690"
+        ],
+        "kind": "stair",
+        "segment": "738889236-5",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11009653781",
+          "11009654122"
+        ],
+        "kind": "step",
+        "segment": "1111633553-1",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11009653781",
+          "11009654122"
+        ],
+        "kind": "stair",
+        "segment": "1111633553-1",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11076193208",
+          "7814277240"
+        ],
+        "kind": "step",
+        "segment": "1185208047-1",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11076193208",
+          "7814277240"
+        ],
+        "kind": "stair",
+        "segment": "1185208047-1",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11079042244",
+          "12307625247"
+        ],
+        "kind": "step",
+        "segment": "1193585967-21",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11079042244",
+          "12307625247"
+        ],
+        "kind": "stair",
+        "segment": "1193585967-21",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "7599438695",
+          "7998510289"
+        ],
+        "kind": "step",
+        "segment": "1111633552-7",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "7599438695",
+          "7998510289"
+        ],
+        "kind": "stair",
+        "segment": "1111633552-7",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11009654174",
+          "11076171070"
+        ],
+        "kind": "step",
+        "segment": "1185208101-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11009654174",
+          "11076171070"
+        ],
+        "kind": "stair",
+        "segment": "1185208101-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "6927560699",
+          "9771027068"
+        ],
+        "kind": "step",
+        "segment": "1193571382-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "6927560699",
+          "9771027068"
+        ],
+        "kind": "stair",
+        "segment": "1193571382-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11009654068",
+          "9136839307"
+        ],
+        "kind": "step",
+        "segment": "739844697-3",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11009654068",
+          "9136839307"
+        ],
+        "kind": "stair",
+        "segment": "739844697-3",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "6918454503",
+          "6927560761"
+        ],
+        "kind": "step",
+        "segment": "738889238-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "6918454503",
+          "6927560761"
+        ],
+        "kind": "stair",
+        "segment": "738889238-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11639490629",
+          "1322713778"
+        ],
+        "kind": "step",
+        "segment": "392484655-8",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11639490629",
+          "1322713778"
+        ],
+        "kind": "stair",
+        "segment": "392484655-8",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "10096094608",
+          "14410647708"
+        ],
+        "kind": "step",
+        "segment": "1185208099-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "10096094608",
+          "14410647708"
+        ],
+        "kind": "stair",
+        "segment": "1185208099-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11079042259",
+          "11593546444"
+        ],
+        "kind": "step",
+        "segment": "738889238-4",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11079042259",
+          "11593546444"
+        ],
+        "kind": "stair",
+        "segment": "738889238-4",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11079042227",
+          "11110817310"
+        ],
+        "kind": "step",
+        "segment": "1307563831-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11079042227",
+          "11110817310"
+        ],
+        "kind": "stair",
+        "segment": "1307563831-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "3957027428",
+          "6918454524"
+        ],
+        "kind": "step",
+        "segment": "1185208105-1",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "3957027428",
+          "6918454524"
+        ],
+        "kind": "stair",
+        "segment": "1185208105-1",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "49809212",
+          "6918454581"
+        ],
+        "kind": "step",
+        "segment": "738889238-1",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "49809212",
+          "6918454581"
+        ],
+        "kind": "stair",
+        "segment": "738889238-1",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11110817350",
+          "14459723809"
+        ],
+        "kind": "step",
+        "segment": "1193571380-2",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11110817350",
+          "14459723809"
+        ],
+        "kind": "stair",
+        "segment": "1193571380-2",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11079042222",
+          "1322713778"
+        ],
+        "kind": "step",
+        "segment": "1185208082-3",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11079042222",
+          "1322713778"
+        ],
+        "kind": "stair",
+        "segment": "1185208082-3",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11009654205",
+          "11110817330"
+        ],
+        "kind": "step",
+        "segment": "1064541585-4",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11009654205",
+          "11110817330"
+        ],
+        "kind": "stair",
+        "segment": "1064541585-4",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11009653777",
+          "6927554574"
+        ],
+        "kind": "step",
+        "segment": "1185208156-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11009653777",
+          "6927554574"
+        ],
+        "kind": "stair",
+        "segment": "1185208156-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11009653769",
+          "13571373583"
+        ],
+        "kind": "step",
+        "segment": "1185207922-2",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11009653769",
+          "13571373583"
+        ],
+        "kind": "stair",
+        "segment": "1185207922-2",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "14040051203",
+          "4119582700"
+        ],
+        "kind": "step",
+        "segment": "1185208076-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "14040051203",
+          "4119582700"
+        ],
+        "kind": "stair",
+        "segment": "1185208076-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11009653868",
+          "9776739066"
+        ],
+        "kind": "step",
+        "segment": "1185208098-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11009653868",
+          "9776739066"
+        ],
+        "kind": "stair",
+        "segment": "1185208098-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "13146872856",
+          "9776764946"
+        ],
+        "kind": "step",
+        "segment": "1185208150-1",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "13146872856",
+          "9776764946"
+        ],
+        "kind": "stair",
+        "segment": "1185208150-1",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "6927560717",
+          "9470731654"
+        ],
+        "kind": "step",
+        "segment": "988494227-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "6927560717",
+          "9470731654"
+        ],
+        "kind": "stair",
+        "segment": "988494227-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11079042273",
+          "9136839242"
+        ],
+        "kind": "step",
+        "segment": "1248965645-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11079042273",
+          "9136839242"
+        ],
+        "kind": "stair",
+        "segment": "1248965645-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "14080897967",
+          "633969049"
+        ],
+        "kind": "step",
+        "segment": "1193001165-1",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "14080897967",
+          "633969049"
+        ],
+        "kind": "stair",
+        "segment": "1193001165-1",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "13441714960",
+          "9776739076"
+        ],
+        "kind": "step",
+        "segment": "1193584442-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "13441714960",
+          "9776739076"
+        ],
+        "kind": "stair",
+        "segment": "1193584442-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "6918512290",
+          "9776764917"
+        ],
+        "kind": "step",
+        "segment": "1185208162-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "6918512290",
+          "9776764917"
+        ],
+        "kind": "stair",
+        "segment": "1185208162-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11078023616",
+          "11079042220"
+        ],
+        "kind": "step",
+        "segment": "1307563830-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11078023616",
+          "11079042220"
+        ],
+        "kind": "stair",
+        "segment": "1307563830-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "6918512308",
+          "9776739085"
+        ],
+        "kind": "step",
+        "segment": "1185208092-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "6918512308",
+          "9776739085"
+        ],
+        "kind": "stair",
+        "segment": "1185208092-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "10096094607",
+          "13436114361"
+        ],
+        "kind": "step",
+        "segment": "38129066-3",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "10096094607",
+          "13436114361"
+        ],
+        "kind": "stair",
+        "segment": "38129066-3",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11076171082",
+          "13571332123"
+        ],
+        "kind": "step",
+        "segment": "1185207992-1",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11076171082",
+          "13571332123"
+        ],
+        "kind": "stair",
+        "segment": "1185207992-1",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "9776739082",
+          "9776764927"
+        ],
+        "kind": "step",
+        "segment": "1590574726-3",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "9776739082",
+          "9776764927"
+        ],
+        "kind": "stair",
+        "segment": "1590574726-3",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11593546447",
+          "6927554583"
+        ],
+        "kind": "step",
+        "segment": "1185208099-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11593546447",
+          "6927554583"
+        ],
+        "kind": "stair",
+        "segment": "1185208099-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "6935543112",
+          "9776739098"
+        ],
+        "kind": "step",
+        "segment": "1185208124-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "6935543112",
+          "9776739098"
+        ],
+        "kind": "stair",
+        "segment": "1185208124-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11609369059",
+          "13918203451"
+        ],
+        "kind": "step",
+        "segment": "1193584438-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11609369059",
+          "13918203451"
+        ],
+        "kind": "stair",
+        "segment": "1193584438-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11110817357",
+          "11593396344"
+        ],
+        "kind": "step",
+        "segment": "1185208109-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11110817357",
+          "11593396344"
+        ],
+        "kind": "stair",
+        "segment": "1185208109-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11009654224",
+          "11217729460"
+        ],
+        "kind": "step",
+        "segment": "1185208222-5",
+        "changed": false,
+        "initially_on_route": true,
+        "avoided": false
+      },
+      {
+        "pair": [
+          "11009654224",
+          "11217729460"
+        ],
+        "kind": "stair",
+        "segment": "1185208222-5",
+        "changed": false,
+        "initially_on_route": true,
+        "avoided": false
+      },
+      {
+        "pair": [
+          "10096094611",
+          "11065841521"
+        ],
+        "kind": "step",
+        "segment": "1193565146-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "10096094611",
+          "11065841521"
+        ],
+        "kind": "stair",
+        "segment": "1193565146-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11009653901",
+          "11079042306"
+        ],
+        "kind": "step",
+        "segment": "1193584446-3",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11009653901",
+          "11079042306"
+        ],
+        "kind": "stair",
+        "segment": "1193584446-3",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11009654182",
+          "9136839332"
+        ],
+        "kind": "step",
+        "segment": "1185208239-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11009654182",
+          "9136839332"
+        ],
+        "kind": "stair",
+        "segment": "1185208239-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11009654103",
+          "11593546445"
+        ],
+        "kind": "step",
+        "segment": "1248967104-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11009654103",
+          "11593546445"
+        ],
+        "kind": "stair",
+        "segment": "1248967104-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11076171083",
+          "9776739091"
+        ],
+        "kind": "step",
+        "segment": "1185208126-1",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11076171083",
+          "9776739091"
+        ],
+        "kind": "stair",
+        "segment": "1185208126-1",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11608983360",
+          "13436114346"
+        ],
+        "kind": "step",
+        "segment": "1248965645-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11608983360",
+          "13436114346"
+        ],
+        "kind": "stair",
+        "segment": "1248965645-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11009653889",
+          "4119577985"
+        ],
+        "kind": "step",
+        "segment": "1185208097-1",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11009653889",
+          "4119577985"
+        ],
+        "kind": "stair",
+        "segment": "1185208097-1",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "11217729468",
+          "7998460556"
+        ],
+        "kind": "step",
+        "segment": "1104188776-0",
+        "changed": false,
+        "initially_on_route": true,
+        "avoided": false
+      },
+      {
+        "pair": [
+          "11217729468",
+          "7998460556"
+        ],
+        "kind": "stair",
+        "segment": "1104188776-0",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      }
+    ]
+  },
+  "street": {
+    "nodes": 112,
+    "edges": 167,
+    "components": [
+      112
+    ],
+    "largest_share": 1.0,
+    "pairs": [
+      [
+        "-77.0384983,38.9096523",
+        "-77.0466301,38.9107494"
+      ],
+      [
+        "-77.0434426,38.9056518",
+        "-77.0442098,38.9097985"
+      ],
+      [
+        "-77.0410281,38.9056363",
+        "-77.0435907,38.9090364"
+      ],
+      [
+        "-77.0385032,38.9079250",
+        "-77.0466318,38.9079024"
+      ],
+      [
+        "-77.0411829,38.9056366",
+        "-77.0489887,38.9037376"
+      ],
+      [
+        "-77.0417079,38.9023950",
+        "-77.0444438,38.9085702"
+      ],
+      [
+        "-77.0428193,38.9100264",
+        "-77.0489887,38.9037376"
+      ],
+      [
+        "-77.0417060,38.9025234",
+        "-77.0488210,38.9020773"
+      ],
+      [
+        "-77.0415232,38.9064832",
+        "-77.0488063,38.9039359"
+      ],
+      [
+        "-77.0401568,38.9056468",
+        "-77.0488179,38.9026490"
+      ],
+      [
+        "-77.0448777,38.9096430",
+        "-77.0466503,38.9024051"
+      ],
+      [
+        "-77.0376530,38.9068520",
+        "-77.0441155,38.9099695"
+      ],
+      [
+        "-77.0435907,38.9090364",
+        "-77.0449035,38.9023984"
+      ],
+      [
+        "-77.0431407,38.9102146",
+        "-77.0434309,38.9104929"
+      ],
+      [
+        "-77.0428087,38.9103218",
+        "-77.0469822,38.9058441"
+      ],
+      [
+        "-77.0466323,38.9096404",
+        "-77.0466497,38.9026413"
+      ],
+      [
+        "-77.0434426,38.9056518",
+        "-77.0477306,38.9092654"
+      ],
+      [
+        "-77.0428087,38.9103218",
+        "-77.0450618,38.9079021"
+      ],
+      [
+        "-77.0416760,38.9090300",
+        "-77.0448777,38.9096430"
+      ],
+      [
+        "-77.0434321,38.9072319",
+        "-77.0487976,38.9064340"
+      ],
+      [
+        "-77.0385032,38.9079250",
+        "-77.0448978,38.9056570"
+      ],
+      [
+        "-77.0385010,38.9086930",
+        "-77.0488063,38.9039359"
+      ],
+      [
+        "-77.0449033,38.9025268",
+        "-77.0466470,38.9037424"
+      ],
+      [
+        "-77.0385185,38.9026472",
+        "-77.0448753,38.9101420"
+      ],
+      [
+        "-77.0432324,38.9102388",
+        "-77.0488063,38.9039359"
+      ],
+      [
+        "-77.0449033,38.9025268",
+        "-77.0466500,38.9025305"
+      ],
+      [
+        "-77.0448840,38.9072448",
+        "-77.0487862,38.9085667"
+      ],
+      [
+        "-77.0419324,38.9072428",
+        "-77.0427749,38.9093080"
+      ],
+      [
+        "-77.0376530,38.9068520",
+        "-77.0487898,38.9079000"
+      ],
+      [
+        "-77.0417079,38.9023950",
+        "-77.0448840,38.9072448"
+      ],
+      [
+        "-77.0448978,38.9056570",
+        "-77.0488039,38.9052688"
+      ],
+      [
+        "-77.0435907,38.9090364",
+        "-77.0488192,38.9024020"
+      ],
+      [
+        "-77.0440511,38.9092473",
+        "-77.0449011,38.9037420"
+      ],
+      [
+        "-77.0434426,38.9056518",
+        "-77.0434661,38.9023963"
+      ],
+      [
+        "-77.0416767,38.9096457",
+        "-77.0434627,38.9026429"
+      ],
+      [
+        "-77.0376530,38.9068520",
+        "-77.0417055,38.9026421"
+      ],
+      [
+        "-77.0393860,38.9025233",
+        "-77.0434309,38.9104929"
+      ],
+      [
+        "-77.0410700,38.9057033",
+        "-77.0416690,38.9103870"
+      ],
+      [
+        "-77.0417079,38.9023950",
+        "-77.0435907,38.9090364"
+      ],
+      [
+        "-77.0436754,38.9102333",
+        "-77.0448829,38.9085699"
+      ],
+      [
+        "-77.0385188,38.9025232",
+        "-77.0466423,38.9056254"
+      ],
+      [
+        "-77.0434635,38.9025238",
+        "-77.0489887,38.9037376"
+      ],
+      [
+        "-77.0400857,38.9037412",
+        "-77.0457580,38.9096410"
+      ],
+      [
+        "-77.0417055,38.9026421",
+        "-77.0431407,38.9102146"
+      ],
+      [
+        "-77.0488063,38.9039359",
+        "-77.0488179,38.9026490"
+      ],
+      [
+        "-77.0434635,38.9025238",
+        "-77.0444438,38.9085702"
+      ],
+      [
+        "-77.0416690,38.9103870",
+        "-77.0434661,38.9023963"
+      ],
+      [
+        "-77.0394376,38.9022340",
+        "-77.0424224,38.9092991"
+      ],
+      [
+        "-77.0385032,38.9079250",
+        "-77.0466503,38.9024051"
+      ],
+      [
+        "-77.0444438,38.9085702",
+        "-77.0456812,38.9072436"
+      ]
+    ],
+    "modes": {
+      "distance": {
+        "found": 50,
+        "unreachable": 0,
+        "mean": 1.0,
+        "median": 1.0,
+        "maximum": 1.0,
+        "mean_ms": 3.0070619998150505
+      },
+      "barriers": {
+        "found": 43,
+        "unreachable": 7,
+        "mean": 1.7592070749090365,
+        "median": 1.490909090909091,
+        "maximum": 7.809654415798135,
+        "mean_ms": 5.697604000015417
+      },
+      "evidence": {
+        "found": 43,
+        "unreachable": 7,
+        "mean": 1.7592183751727302,
+        "median": 1.490909090909091,
+        "maximum": 7.8014262205156335,
+        "mean_ms": 6.371627999760676
+      }
+    },
+    "reroutes": {
+      "step": 1,
+      "stair": 5
+    },
+    "trials": [
+      {
+        "pair": [
+          "-77.0384983,38.9096523",
+          "-77.0466301,38.9107494"
+        ],
+        "kind": "step",
+        "segment": "24139",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0384983,38.9096523",
+          "-77.0466301,38.9107494"
+        ],
+        "kind": "stair",
+        "segment": "24139",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0434426,38.9056518",
+          "-77.0442098,38.9097985"
+        ],
+        "kind": "step",
+        "segment": "12855",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0434426,38.9056518",
+          "-77.0442098,38.9097985"
+        ],
+        "kind": "stair",
+        "segment": "12855",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0410281,38.9056363",
+          "-77.0435907,38.9090364"
+        ],
+        "kind": "step",
+        "segment": "24379",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0410281,38.9056363",
+          "-77.0435907,38.9090364"
+        ],
+        "kind": "stair",
+        "segment": "24379",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0385032,38.9079250",
+          "-77.0466318,38.9079024"
+        ],
+        "kind": "step",
+        "segment": "24380",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0385032,38.9079250",
+          "-77.0466318,38.9079024"
+        ],
+        "kind": "stair",
+        "segment": "24380",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0417079,38.9023950",
+          "-77.0444438,38.9085702"
+        ],
+        "kind": "step",
+        "segment": "17476",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0417079,38.9023950",
+          "-77.0444438,38.9085702"
+        ],
+        "kind": "stair",
+        "segment": "17476",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0428193,38.9100264",
+          "-77.0489887,38.9037376"
+        ],
+        "kind": "step",
+        "segment": "25329",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0428193,38.9100264",
+          "-77.0489887,38.9037376"
+        ],
+        "kind": "stair",
+        "segment": "25329",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0417060,38.9025234",
+          "-77.0488210,38.9020773"
+        ],
+        "kind": "step",
+        "segment": "23018",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0417060,38.9025234",
+          "-77.0488210,38.9020773"
+        ],
+        "kind": "stair",
+        "segment": "23018",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0401568,38.9056468",
+          "-77.0488179,38.9026490"
+        ],
+        "kind": "step",
+        "segment": "17478",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0401568,38.9056468",
+          "-77.0488179,38.9026490"
+        ],
+        "kind": "stair",
+        "segment": "17478",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0448777,38.9096430",
+          "-77.0466503,38.9024051"
+        ],
+        "kind": "step",
+        "segment": "12953",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0448777,38.9096430",
+          "-77.0466503,38.9024051"
+        ],
+        "kind": "stair",
+        "segment": "12953",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0376530,38.9068520",
+          "-77.0441155,38.9099695"
+        ],
+        "kind": "step",
+        "segment": "13754",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0376530,38.9068520",
+          "-77.0441155,38.9099695"
+        ],
+        "kind": "stair",
+        "segment": "13754",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0435907,38.9090364",
+          "-77.0449035,38.9023984"
+        ],
+        "kind": "step",
+        "segment": "23915",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0435907,38.9090364",
+          "-77.0449035,38.9023984"
+        ],
+        "kind": "stair",
+        "segment": "23915",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0431407,38.9102146",
+          "-77.0434309,38.9104929"
+        ],
+        "kind": "step",
+        "segment": "22468",
+        "changed": false,
+        "initially_on_route": true,
+        "avoided": false
+      },
+      {
+        "pair": [
+          "-77.0431407,38.9102146",
+          "-77.0434309,38.9104929"
+        ],
+        "kind": "stair",
+        "segment": "22468",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0428087,38.9103218",
+          "-77.0469822,38.9058441"
+        ],
+        "kind": "step",
+        "segment": "4198",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0428087,38.9103218",
+          "-77.0469822,38.9058441"
+        ],
+        "kind": "stair",
+        "segment": "4198",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0466323,38.9096404",
+          "-77.0466497,38.9026413"
+        ],
+        "kind": "step",
+        "segment": "9036",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0466323,38.9096404",
+          "-77.0466497,38.9026413"
+        ],
+        "kind": "stair",
+        "segment": "9036",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0434426,38.9056518",
+          "-77.0477306,38.9092654"
+        ],
+        "kind": "step",
+        "segment": "4196",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0434426,38.9056518",
+          "-77.0477306,38.9092654"
+        ],
+        "kind": "stair",
+        "segment": "4196",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0428087,38.9103218",
+          "-77.0450618,38.9079021"
+        ],
+        "kind": "step",
+        "segment": "22460",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0428087,38.9103218",
+          "-77.0450618,38.9079021"
+        ],
+        "kind": "stair",
+        "segment": "22460",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0416760,38.9090300",
+          "-77.0448777,38.9096430"
+        ],
+        "kind": "step",
+        "segment": "22460",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0416760,38.9090300",
+          "-77.0448777,38.9096430"
+        ],
+        "kind": "stair",
+        "segment": "22460",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0385032,38.9079250",
+          "-77.0448978,38.9056570"
+        ],
+        "kind": "step",
+        "segment": "24380",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0385032,38.9079250",
+          "-77.0448978,38.9056570"
+        ],
+        "kind": "stair",
+        "segment": "24380",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0385010,38.9086930",
+          "-77.0488063,38.9039359"
+        ],
+        "kind": "step",
+        "segment": "18458",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0385010,38.9086930",
+          "-77.0488063,38.9039359"
+        ],
+        "kind": "stair",
+        "segment": "18458",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0449033,38.9025268",
+          "-77.0466470,38.9037424"
+        ],
+        "kind": "step",
+        "segment": "18447",
+        "changed": false,
+        "initially_on_route": true,
+        "avoided": false
+      },
+      {
+        "pair": [
+          "-77.0449033,38.9025268",
+          "-77.0466470,38.9037424"
+        ],
+        "kind": "stair",
+        "segment": "18447",
+        "changed": false,
+        "initially_on_route": true,
+        "avoided": false
+      },
+      {
+        "pair": [
+          "-77.0385185,38.9026472",
+          "-77.0448753,38.9101420"
+        ],
+        "kind": "step",
+        "segment": "24380",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0385185,38.9026472",
+          "-77.0448753,38.9101420"
+        ],
+        "kind": "stair",
+        "segment": "24380",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0432324,38.9102388",
+          "-77.0488063,38.9039359"
+        ],
+        "kind": "step",
+        "segment": "25329",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0432324,38.9102388",
+          "-77.0488063,38.9039359"
+        ],
+        "kind": "stair",
+        "segment": "25329",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0449033,38.9025268",
+          "-77.0466500,38.9025305"
+        ],
+        "kind": "step",
+        "segment": "17472",
+        "changed": false,
+        "initially_on_route": true,
+        "avoided": false
+      },
+      {
+        "pair": [
+          "-77.0449033,38.9025268",
+          "-77.0466500,38.9025305"
+        ],
+        "kind": "stair",
+        "segment": "17472",
+        "changed": false,
+        "initially_on_route": true,
+        "avoided": false
+      },
+      {
+        "pair": [
+          "-77.0448840,38.9072448",
+          "-77.0487862,38.9085667"
+        ],
+        "kind": "step",
+        "segment": "9038",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0448840,38.9072448",
+          "-77.0487862,38.9085667"
+        ],
+        "kind": "stair",
+        "segment": "9038",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0376530,38.9068520",
+          "-77.0487898,38.9079000"
+        ],
+        "kind": "step",
+        "segment": "24380",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0376530,38.9068520",
+          "-77.0487898,38.9079000"
+        ],
+        "kind": "stair",
+        "segment": "24380",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0417079,38.9023950",
+          "-77.0448840,38.9072448"
+        ],
+        "kind": "step",
+        "segment": "23020",
+        "changed": false,
+        "initially_on_route": true,
+        "avoided": false
+      },
+      {
+        "pair": [
+          "-77.0417079,38.9023950",
+          "-77.0448840,38.9072448"
+        ],
+        "kind": "stair",
+        "segment": "23020",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0448978,38.9056570",
+          "-77.0488039,38.9052688"
+        ],
+        "kind": "step",
+        "segment": "12947",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0448978,38.9056570",
+          "-77.0488039,38.9052688"
+        ],
+        "kind": "stair",
+        "segment": "12947",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0435907,38.9090364",
+          "-77.0488192,38.9024020"
+        ],
+        "kind": "step",
+        "segment": "12953",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0435907,38.9090364",
+          "-77.0488192,38.9024020"
+        ],
+        "kind": "stair",
+        "segment": "12953",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0440511,38.9092473",
+          "-77.0449011,38.9037420"
+        ],
+        "kind": "step",
+        "segment": "23915",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0440511,38.9092473",
+          "-77.0449011,38.9037420"
+        ],
+        "kind": "stair",
+        "segment": "23915",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0434426,38.9056518",
+          "-77.0434661,38.9023963"
+        ],
+        "kind": "step",
+        "segment": "23020",
+        "changed": false,
+        "initially_on_route": true,
+        "avoided": false
+      },
+      {
+        "pair": [
+          "-77.0434426,38.9056518",
+          "-77.0434661,38.9023963"
+        ],
+        "kind": "stair",
+        "segment": "23020",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0416767,38.9096457",
+          "-77.0434627,38.9026429"
+        ],
+        "kind": "step",
+        "segment": "25330",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0416767,38.9096457",
+          "-77.0434627,38.9026429"
+        ],
+        "kind": "stair",
+        "segment": "25330",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0376530,38.9068520",
+          "-77.0417055,38.9026421"
+        ],
+        "kind": "step",
+        "segment": "13748",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0376530,38.9068520",
+          "-77.0417055,38.9026421"
+        ],
+        "kind": "stair",
+        "segment": "13748",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0393860,38.9025233",
+          "-77.0434309,38.9104929"
+        ],
+        "kind": "step",
+        "segment": "6303",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0393860,38.9025233",
+          "-77.0434309,38.9104929"
+        ],
+        "kind": "stair",
+        "segment": "6303",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0410700,38.9057033",
+          "-77.0416690,38.9103870"
+        ],
+        "kind": "step",
+        "segment": "15283",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0410700,38.9057033",
+          "-77.0416690,38.9103870"
+        ],
+        "kind": "stair",
+        "segment": "15283",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0417079,38.9023950",
+          "-77.0435907,38.9090364"
+        ],
+        "kind": "step",
+        "segment": "4058",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0417079,38.9023950",
+          "-77.0435907,38.9090364"
+        ],
+        "kind": "stair",
+        "segment": "4058",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0434635,38.9025238",
+          "-77.0489887,38.9037376"
+        ],
+        "kind": "step",
+        "segment": "17473",
+        "changed": false,
+        "initially_on_route": true,
+        "avoided": false
+      },
+      {
+        "pair": [
+          "-77.0434635,38.9025238",
+          "-77.0489887,38.9037376"
+        ],
+        "kind": "stair",
+        "segment": "17473",
+        "changed": true,
+        "initially_on_route": true,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0417055,38.9026421",
+          "-77.0431407,38.9102146"
+        ],
+        "kind": "step",
+        "segment": "6315",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0417055,38.9026421",
+          "-77.0431407,38.9102146"
+        ],
+        "kind": "stair",
+        "segment": "6315",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0488063,38.9039359",
+          "-77.0488179,38.9026490"
+        ],
+        "kind": "step",
+        "segment": "23032",
+        "changed": false,
+        "initially_on_route": true,
+        "avoided": false
+      },
+      {
+        "pair": [
+          "-77.0488063,38.9039359",
+          "-77.0488179,38.9026490"
+        ],
+        "kind": "stair",
+        "segment": "23032",
+        "changed": false,
+        "initially_on_route": true,
+        "avoided": false
+      },
+      {
+        "pair": [
+          "-77.0434635,38.9025238",
+          "-77.0444438,38.9085702"
+        ],
+        "kind": "step",
+        "segment": "18456",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0434635,38.9025238",
+          "-77.0444438,38.9085702"
+        ],
+        "kind": "stair",
+        "segment": "18456",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0416690,38.9103870",
+          "-77.0434661,38.9023963"
+        ],
+        "kind": "step",
+        "segment": "25330",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0416690,38.9103870",
+          "-77.0434661,38.9023963"
+        ],
+        "kind": "stair",
+        "segment": "25330",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0394376,38.9022340",
+          "-77.0424224,38.9092991"
+        ],
+        "kind": "step",
+        "segment": "14534",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0394376,38.9022340",
+          "-77.0424224,38.9092991"
+        ],
+        "kind": "stair",
+        "segment": "14534",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0385032,38.9079250",
+          "-77.0466503,38.9024051"
+        ],
+        "kind": "step",
+        "segment": "12951",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0385032,38.9079250",
+          "-77.0466503,38.9024051"
+        ],
+        "kind": "stair",
+        "segment": "12951",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0444438,38.9085702",
+          "-77.0456812,38.9072436"
+        ],
+        "kind": "step",
+        "segment": "24134",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      },
+      {
+        "pair": [
+          "-77.0444438,38.9085702",
+          "-77.0456812,38.9072436"
+        ],
+        "kind": "stair",
+        "segment": "24134",
+        "changed": false,
+        "initially_on_route": false,
+        "avoided": true
+      }
+    ]
+  }
+}

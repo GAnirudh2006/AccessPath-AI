@@ -1,5 +1,80 @@
 # AccessPath AI
 
+## v1.0 · Photo-assisted routing in Washington, D.C.
+
+[Live Demo URL — add after deploy] · [Deployment guide](DEPLOYMENT.md) · [Model card](MODEL_CARD.md) · [Attribution and licensing](NOTICE.md)
+
+**Research prototype.** A photo can suggest a barrier. You decide whether it belongs on a specific segment of the Golden Triangle map. Locations are user-assigned or suggested from EXIF. This system has not been field-validated with wheelchair users. Do not rely on it for navigation. Ramps are unsupported and excluded.
+
+### Try it in 60 seconds
+
+In a Python 3.13 virtual environment install `python -m pip install -r requirements.txt`. Place the verified export at `models/accesspath_v8s_960.onnx` or configure a [remote model](DEPLOYMENT.md). Start from the repository root.
+
+```sh
+python -m streamlit run app.py
+```
+
+1. Keep the default endpoints and evidence-aware route. Compare the distances and scores. Choose **Stairs**, check the numbered prediction, select the barrier and press **Attach & Reroute**. Compare the purple previous route with the new one. Reset to clear the scenario.
+2. Try **Handrail** or **Ledge FP**. These annotated validation photos demonstrate support features and a known false positive. Their D.C. placements are hypothetical. With your own JPEG or PNG, verify the nearest segment suggested by in-bounds GPS. Otherwise pick a route segment or search all segments. The photo is processed in server memory. Avoid sensitive uploads.
+3. Ask “Avoid stairs and prefer verified sidewalks” or “Compare routes”. Inspect segment 4638 and switch to **Street explorer** to try “Simulate closing segment 4638” and “Reopen segment 4638”. Changing networks clears the scenario. Deterministic commands run without keys. For additional preference parsing, set ACCESSPATH_LLM to an installed local Ollama model name or `llama.cpp`. Routing and inspection also work without weights.
+
+```mermaid
+flowchart LR
+    A[Photo] --> B[960px YOLOv8s on ONNX Runtime]
+    B --> C[Filter ramps and display predictions]
+    A --> D[EXIF or manual segment]
+    C --> E[Confirm step or stair]
+    D --> E
+    E --> F[Session pins]
+    G[Preferences and closures] --> H[A* route comparison]
+    F --> H
+    I[OSM pedestrian graph or historical street graph] --> H
+    H --> J[Map, scores and explanation]
+```
+
+### What the scores mean
+
+Shortest minimizes meters and respects closures only. The wheelchair policies also apply profile exclusions and the following costs. A lower score is preferred. These are illustrative weights in meter equivalents, not measured travel times or safety estimates.
+
+| Input | Added cost or restriction |
+|---|---|
+| Confirmed step / stair | +180 / +400 m by default, adjustable from 0 to 3,000 m, once per class per segment |
+| Unconfirmed photo, grab bar, ramp | Zero. Grab bars indicate support. Ramps are filtered before display. |
+| Rough OSM surface | +100% of length, or +170% with smooth preference |
+| Historical adverse report | Length × severity/5 × 1 if confirmed or 0.65 otherwise. Default severity 3. Max per category, summed across categories. Smooth preference multiplies surface penalties by 1.7. |
+| Evidence-aware only | +25% of length per uncertainty flag, including missing observations or unknown grade |
+| Exclusions | Wheelchair=no, grade above profile limit, confirmed severity ≥4 obstruction. Step-free also excludes mapped stairs, raised kerbs and reported missing ramps, steps or missing sidewalks. |
+
+**Two separate maps.** The [OSM pedestrian network](data/sidewalk.json) connects consecutive mapped nodes only. Its 2,026 nodes and 2,253 bidirectional segments form components of 2,017, 6 and 3 nodes. Intersection names are approximate. Grades and street reports are unavailable here. Evidence scores reflect missing information and attribute coverage. The original [Project Sidewalk network](data/dc.json) has 112 nodes, 167 street segments, one component and 2,346 historical reports. Street evidence cannot establish which sidewalk is accessible. No links were added to bridge gaps.
+
+### 50-pair routing benchmark
+
+[Raw pairs, outcomes and trials](reports/routing_benchmark.json) · `python -m accesspath.benchmark`. Seed 1729, manual wheelchair, snapshot dates, 50 distinct unordered pairs drawn independently per network across all nodes. Ratios divide physical distance by shortest distance for successful routes. Mean milliseconds include failed queries and vary by machine.
+
+| Network | Policy | Found / unreachable | Mean / median / max ratio | Mean ms |
+|---|---|---:|---:|---:|
+| Pedestrian | Shortest | 50 / 0 | 1 / 1 / 1 | 10.13 |
+| Pedestrian | Barrier-aware | 49 / 1 | 1 / 1 / 1 | 12.82 |
+| Pedestrian | Evidence-aware | 49 / 1 | 1.004357 / 1 / 1.082399 | 26.72 |
+| Street | Shortest | 50 / 0 | 1 / 1 / 1 | 3.01 |
+| Street | Barrier-aware | 43 / 7 | 1.759207 / 1.490909 / 7.809654 | 5.70 |
+| Street | Evidence-aware | 43 / 7 | 1.759218 / 1.490909 / 7.801426 | 6.37 |
+
+In separate simulations, adding a confirmed step or stair to the middle segment by index of each shortest path changed 47/49 and 48/49 eligible pedestrian barrier-aware routes respectively, versus 1/43 and 5/43 street routes. The street policy may already bypass that segment. These trials measure response to a simulated pin. They cannot establish real-world barrier avoidance.
+
+### Detector evidence and next steps
+
+* [Frozen Phase 1](#frozen-version-8-results) · 831 held-out images, four-class mAP@50 0.4444 and mAP@50–95 0.2949. Ramp recall was zero on 22 boxes. Its assigned precision of 1 adds 0.25 to macro precision.
+* [Phase 2 validation](#phase-2-results-validation-only--test-set-remains-closed) · three supported classes averaged 0.354550 AP@50–95 at 960px and 0.357104 at 1280px. The gain missed the 0.015 threshold. We retained 960px. Small steps and horizontal look-alikes remain difficult. Random splits with perceptual-hash filtering are geographically unverified.
+* [ONNX parity](reports/parity.json) · 12 matched boxes across eight annotated validation examples at confidence 0.25 and NMS IoU 0.7. Review outlines remain after header cropping. This checks conversion fidelity only.
+* **V2 priorities** include hard-negative mining for steps, more ramp examples or oversampling, location-grouped evaluation and field studies.
+
+© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under ODbL. Historical observations by Project Sidewalk. Adapted [Stolberg photos](https://zenodo.org/records/6382090) under CC BY 4.0. Ultralytics YOLOv8s was exported to ONNX. The runtime uses ONNX Runtime without PyTorch or Ultralytics. Review [AGPL and redistribution obligations](NOTICE.md) before publishing.
+
+## Experiment record and original offline explorer
+
+The following sections preserve the experiment history and the separate offline street demonstration. Use the Streamlit entrypoint above for v1.0.
+
 ### Phase 1 Model Selection Rule (Fixed Prior to Per-Class Inspection)
 
 - **Primary metric:** Validation `mAP@50-95`, evaluated using each run's best checkpoint (`best.pt`) under identical confidence and IoU settings across all runs.
