@@ -1,0 +1,12 @@
+[server]
+headless = true
+maxUploadSize = 24
+fileWatcherType = "none"
+
+[theme]
+base = "light"
+primaryColor = "#00695F"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F0F5F5"
+textColor = "#142F3A"
+font = "sans serif"

@@ -106,7 +106,7 @@ def dialogue(planner, start, end, profile, question, generate, closed=()):
     return trace
 
 
-def local_model(model):
+def local_model(model, timeout=120):
     def generate(messages):
         if model == "llama.cpp":
             if messages[0]["content"].startswith("Convert"):
@@ -152,7 +152,7 @@ def local_model(model):
                 data=json.dumps(body).encode(),
                 headers={"Content-Type": "application/json"},
             )
-            with urllib.request.urlopen(req, timeout=120) as response:
+            with urllib.request.urlopen(req, timeout=timeout) as response:
                 return json.loads(
                     json.load(response)["choices"][0]["message"]["content"]
                 )
@@ -168,7 +168,7 @@ def local_model(model):
             data=json.dumps(body).encode(),
             headers={"Content-Type": "application/json"},
         )
-        with urllib.request.urlopen(req, timeout=120) as response:
+        with urllib.request.urlopen(req, timeout=timeout) as response:
             return json.loads(json.load(response)["message"]["content"])
 
     return generate
@@ -187,3 +187,36 @@ def interpret(text, generate):
         {"role": "user", "content": text},
     ]
     return generate(prompts)
+
+def command(question,current,graph,generate=None):
+    """Only explicit closures change the session. No generated text executes as code."""
+    from .preferences import preview
+    text=question.strip().lower().rstrip(".!?")
+    if not text or len(text)>800:
+        raise ValueError("Enter a command of up to 800 characters.")
+    segment=re.fullmatch(r"(?:please )?(inspect|show|simulate closing|close|reopen|open) (?:segment )?#?(\d+(?:-\d+)?)",text)
+    if segment:
+        verb,key=segment.groups()
+        if key not in graph["edges"]:
+            raise ValueError("Unknown segment for this network. Use Street explorer for 4638.")
+        action={"show":"inspect","simulate closing":"close","open":"reopen"}.get(verb,verb)
+        return action,key
+    if text.startswith("compare"):
+        return "compare",None
+    prefer=bool(re.search(r"\bprefer (?:verified sidewalks|evidence[- ]aware)(?: routes?)?\b",text))
+    cleaned=re.sub(r"(?: and )?prefer (?:verified sidewalks|evidence[- ]aware)(?: routes?)?","",text).strip(" ,")
+    result=preview(cleaned,current) if cleaned else dict(current,unresolved=[])
+    if result["unresolved"] and generate:
+        try:
+            from .server import settings
+            proposed=interpret(question,generate)
+            checked=settings(proposed)
+            if not proposed.get("unresolved") and proposed.get("profile") in PROFILES:
+                result=dict(checked,profile=proposed["profile"],unresolved=[])
+        except (ValueError,TypeError,KeyError,OSError,AttributeError,IndexError):
+            pass
+    if result.pop("unresolved"):
+        raise ValueError("Try ‘Avoid stairs and prefer verified sidewalks’, ‘Compare routes’ or ‘Inspect segment’ followed by an ID.")
+    if prefer:
+        result["mode"]="evidence"
+    return "preferences",result

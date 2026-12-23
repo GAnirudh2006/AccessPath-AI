@@ -1,0 +1,8 @@
+-r requirements.txt
+pytest>=8
+psutil
+torch
+torchvision
+ultralytics==8.3.235
+onnx
+onnxslim

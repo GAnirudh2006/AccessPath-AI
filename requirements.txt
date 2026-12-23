@@ -1,0 +1,7 @@
+streamlit>=1.52,<2
+onnxruntime>=1.20,<2
+numpy>=2,<3
+Pillow>=11,<14
+opencv-python-headless>=4.10,<5
+folium>=0.19,<1
+streamlit-folium>=0.25,<1
